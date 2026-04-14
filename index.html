@@ -40,19 +40,18 @@
 
       .snake-path {
         fill: none;
-        stroke: #ff4fc3;
-        stroke-width: 3;
-        stroke-dasharray: 20;
-        animation: snakeMove 6s linear infinite;
-        opacity: 0.6;
+        stroke: url(#gradientStroke);
+        stroke-width: 4;
+        stroke-dasharray: 20 10;
+        animation: snakeMove 3s linear infinite;
       }
 
       @keyframes snakeMove {
-        from {
+        0% {
           stroke-dashoffset: 0;
         }
-        to {
-          stroke-dashoffset: 200;
+        100% {
+          stroke-dashoffset: -200;
         }
       }
 
@@ -216,6 +215,21 @@
   <body>
     <!-- 🐍 SNAKE BACKGROUND -->
     <svg class="snake-bg" viewBox="0 0 500 800" preserveAspectRatio="none">
+      <defs>
+        <linearGradient
+          id="gradientStroke"
+          x1="0"
+          y1="0"
+          x2="500"
+          y2="800"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stop-color="#ff4fc3" />
+          <stop offset="50%" stop-color="#ffffff" />
+          <stop offset="100%" stop-color="#ff4fc3" />
+        </linearGradient>
+      </defs>
+
       <path
         d="M0,200 C150,100 350,300 500,200 
            C350,100 150,400 0,300
@@ -244,12 +258,20 @@
           <span>WhatsApp</span>
         </a>
 
-        <a href="#" class="link-btn">
+        <a
+          href="https://www.tiktok.com/@hoshiclaws_nail"
+          class="link-btn"
+          target="_blank"
+        >
           <i class="fab fa-tiktok"></i>
           <span>TikTok</span>
         </a>
 
-        <a href="#" class="link-btn">
+        <a
+          href="https://www.threads.net/@hoshiclaws_nails"
+          class="link-btn"
+          target="_blank"
+        >
           <i class="fab fa-threads"></i>
           <span>Threads</span>
         </a>
